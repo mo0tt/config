@@ -3,6 +3,25 @@
 
 # Path to your oh-my-zsh installation.
 export ZSH="/Users/arturo/.oh-my-zsh"
+source ~/.bash_profile
+
+
+# Disabled: this points CPATH at the macOS SDK headers, which clang then injects
+# into *every* compile — breaking iOS/simulator builds (Xcode, xcodebuild, MCP).
+# export CPATH=`xcrun --show-sdk-path`/usr/include
+export PATH=/usr/local/bin:$PATH
+export PATH="$PATH:/Users/arturo/Library/Application Support/Coursier/bin"
+export PATH="$HOME/.pyenv/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+
+export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -41,7 +60,7 @@ ZSH_THEME="miloshadzic"
 # DISABLE_AUTO_TITLE="true"
 
 # Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
+ENABLE_CORRECTION="true"
 
 # Uncomment the following line to display red dots whilst waiting for completion.
 # You can also set it to another string to have that shown instead of the default red dots.
@@ -70,7 +89,10 @@ ZSH_THEME="miloshadzic"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git)
+plugins=(
+    git
+    zsh-autosuggestions
+)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -105,25 +127,72 @@ alias gita='git add'
 alias gitc='git commit -m'
 alias gitt='git tag -a'
 alias gitp='git push --follow-tag'
-alias gitu='git pull'
-alias gitl='git log --oneline --graph'
-alias gitsu='git status --untracked-files=no'
-alias gitb='git branch'
-alias gits='git switch'
+alias gitl='git --no-pager log -15 --oneline --graph'
+alias gits='git status --untracked-files=no'
+alias gitf='git fetch --all'
+alias gitadog='git log --all --decorate --oneline --graph'
+alias epita="~/scripts/epita_push_exo.sh"
 
 #Addons shortcuts
-alias tre='tree -C '
 alias trel='tree -C -p -L'
+alias tre='tree -C -p -L 1 -a'
 alias tri='tree -C -p -L 1 -a'
 
 #Builtins shortcuts
-alias c='clear'
-alias clera='clear'
-alias claer='clear'
-alias celar='clear'
-alias clea='clear'
 alias cdo='cd ~/Documents'
 alias cdl='cd ~/Downloads'
 alias cdk='cd ~/Desktop'
 
+#Overriding default values of MacOS for compiling C and C++
+#alias gcc='/opt/homebrew/bin/gcc'
+alias gcc='/opt/homebrew/Cellar/gcc/14.2.0_1'
+
+#alias cc='gcc'
+#alias CC='gcc'
+#export cc='gcc'
+#export CC='gcc'
+
+#GCC and Clang Format special for EPITA
 alias cf='clang-format --style=FILE $(find . -type f -name "*.[ch]")'
+alias comp='gcc -Wall -Wextra -Werror -std=c99 -pedantic'
+
+alias pip='my-venv/bin/pip3'
+alias vim='nvim'
+
+export PGDATA="$HOME/postgres_data"
+export PGHOST="/tmp"
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/Users/arturo/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/Users/arturo/miniforge3/etc/profile.d/conda.sh" ]; then
+        . "/Users/arturo/miniforge3/etc/profile.d/conda.sh"
+    else
+        export PATH="/Users/arturo/miniforge3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+export PGDATA="$HOME/postgres_data"
+export PGHOST="/tmp"
+export CPPFLAGS="-I/opt/homebrew/opt/openjdk@17/include"
+export JAVA_PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+
+. "$HOME/.local/bin/env"
+
+# Added by Antigravity
+export PATH="/Users/arturo/.antigravity/antigravity/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="/Users/arturo/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end

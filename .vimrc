@@ -1,9 +1,16 @@
 " ~/.vimrc
 set encoding=utf-8 fileencodings=
 
-syntax on
+call plug#begin('~/.vim/plugged')
+call plug#end()
 
+syntax on
 set number
+
+set termguicolors
+colorscheme bat
+
+autocmd! FileType c,cpp,java,php call CSyntaxAfter()
 
 augroup numbertoggle
     autocmd!
@@ -11,10 +18,7 @@ augroup numbertoggle
     autocmd BufLeave,FocusLost,InsertEnter,WinLeave   * if &nu                  | set nornu | endif
 augroup END
 
-filetype plugin indent on    " required
-" To ignore plugin indent changes, instead use:
-"filetype plugin on
-
+filetype plugin indent on
 set autoindent
 set smartindent
 set expandtab
@@ -26,14 +30,18 @@ set cc=80
 let mapleader = "\<Space>"
 :nnoremap <Space> <nop>
 :nnoremap <leader>v :vs<Cr>
-:nnoremap <leader>h :sp<Cr>
+:nnoremap <leader>h <C-w>h
+:nnoremap <leader>j :+23<Cr>zz
+:nnoremap <leader>k :-23<Cr>zz
+:nnoremap <leader>l <C-w>l
 :nnoremap <leader>t :Termdebug debug<Cr>
 :nnoremap <leader>m :!make
 :nnoremap <leader>s :wa<Cr>
 :nnoremap <leader>d :q<Cr>
+:nnoremap <leader>q :qa!<Cr>
 :nnoremap <leader>w <C-w>
-:nnoremap <leader>f :e 
-:nnoremap <leader>n :vs<Cr><C-w>l:Explore<Cr>
+:nnoremap <leader>f :Explore<Cr>
+:nnoremap <leader>n :Vexplore!<Cr>
 
 inoremap jj <Esc>
 inoremap JJ <Esc>
