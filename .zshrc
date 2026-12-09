@@ -16,7 +16,20 @@ export PATH="$HOME/.pyenv/bin:$PATH"
 export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 # --no-rehash: rebuilding shims costs ~0.1s per shell. `pip install` and
 # `pyenv install` rehash on their own; run `pyenv rehash` by hand otherwise.
-eval "$(pyenv init - --no-rehash zsh)"
+# `pyenv init` itself costs ~60ms and its output only changes with pyenv, so
+# it is cached, keyed by the resolved pyenv path (which holds the version):
+# an upgrade regenerates it. Delete the cache file to force a refresh.
+if (( $+commands[pyenv] )); then
+    _pyenv_key="# ${commands[pyenv]:A} init - --no-rehash zsh"
+    _pyenv_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/pyenv-init.zsh"
+    if ! { read -r _pyenv_line < "$_pyenv_cache" && [[ $_pyenv_line == "$_pyenv_key" ]] } 2>/dev/null; then
+        mkdir -p "${_pyenv_cache:h}"
+        _pyenv_init=$(pyenv init - --no-rehash zsh) &&
+            print -r -- "$_pyenv_key"$'\n'"$_pyenv_init" >| "$_pyenv_cache"
+    fi
+    [[ -s $_pyenv_cache ]] && source "$_pyenv_cache"
+    unset _pyenv_key _pyenv_cache _pyenv_line _pyenv_init
+fi
 # pyenv-virtualenv's init is off: it cost ~0.1s per shell plus ~56ms before
 # every prompt, and no pyenv virtualenvs exist (envs live in conda). To use
 # `pyenv activate` again, restore: eval "$(pyenv virtualenv-init -)"
