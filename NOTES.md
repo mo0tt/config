@@ -84,3 +84,15 @@ takes ~0.07s. The tricks below are why; each has a catch.
     time zsh -l -i -c exit                     # whole login shell
     time script -q /dev/null zsh -l -i -c exit # same, with a terminal (runs the omz update check)
     PS4='+%D{%s.%6.} %N:%i> ' zsh -l -i -x -c exit 2> trace.txt   # per-line timestamps
+
+## Open items (as of 2026-12-09)
+
+Shell startup and the nvim colors are done and verified. Ideas not taken up yet:
+
+- vim-go stops every `.go` file at "Press ENTER" (Go is not installed):
+  turn off its tool checks, or drop vim-go now that tree-sitter colors Go.
+- Decide on the six undeclared plugins in `~/.vim/plugged`: declare the
+  wanted ones (e.g. vim-fugitive) in `.vimrc`, remove the rest.
+- nvim takes ~200ms to start, with or without nvim-treesitter; `.vimrc`
+  itself costs ~13ms, partly a `git config` call at every launch.
+- oh-my-zsh's completion-permission check (~13ms) was left on on purpose.
