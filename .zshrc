@@ -17,7 +17,9 @@ export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 # --no-rehash: rebuilding shims costs ~0.1s per shell. `pip install` and
 # `pyenv install` rehash on their own; run `pyenv rehash` by hand otherwise.
 eval "$(pyenv init - --no-rehash zsh)"
-eval "$(pyenv virtualenv-init -)"
+# pyenv-virtualenv's init is off: it cost ~0.1s per shell plus ~56ms before
+# every prompt, and no pyenv virtualenvs exist (envs live in conda). To use
+# `pyenv activate` again, restore: eval "$(pyenv virtualenv-init -)"
 
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
