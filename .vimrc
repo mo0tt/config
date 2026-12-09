@@ -10,7 +10,19 @@ set number
 set termguicolors
 colorscheme bat
 
-autocmd! FileType c,cpp,java,php call CSyntaxAfter()
+" nvim: highlight with tree-sitter where a parser exists (nvim 0.12 ships C,
+" Lua, Vim script, help and Markdown). Unlike the regex syntax files it tells
+" function names, parameters and types apart, which bat's colors rely on.
+" It replaces regex syntax in those buffers, so CSyntaxAfter() below is
+" skipped where it runs (b:ts_highlight); other languages keep regex syntax.
+if has('nvim')
+    augroup treesitter_highlight
+        autocmd!
+        autocmd FileType * lua pcall(vim.treesitter.start)
+    augroup END
+endif
+
+autocmd! FileType c,cpp,java,php if !get(b:, 'ts_highlight', 0) | call CSyntaxAfter() | endif
 
 augroup numbertoggle
     autocmd!

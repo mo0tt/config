@@ -2,15 +2,34 @@
 
 ## The files in ~ are links to this repo
 
-`~/.zshrc`, `~/.zprofile` and `~/.zshenv` are symlinks to the files here, so
-an edit here is live in the next shell.
+`~/.zshrc`, `~/.zprofile`, `~/.zshenv` and `~/.vimrc` are symlinks to the
+files here, and so is `~/.vim/colors/bat.vim` (to `bat.vim`). An edit here
+is live in the next shell or nvim.
 
-- Checking out another branch in this repo changes the live shell config.
+- Checking out another branch in this repo changes the live config.
 - Installers that append to `~/.zshrc` (conda init, nvm, pnpm) write through
   the link, so their changes show up in `git status`. One that replaces the
-  file instead breaks the link. Restore it from the repo folder with:
+  file instead breaks the link. Restore them from the repo folder with:
 
-      for f in .zshrc .zprofile .zshenv; do ln -sf "$PWD/$f" ~/$f; done
+      for f in .zshrc .zprofile .zshenv .vimrc; do ln -sf "$PWD/$f" ~/$f; done
+      ln -sf "$PWD/bat.vim" ~/.vim/colors/bat.vim
+
+## nvim colors (bat.vim)
+
+`bat.vim` reproduces bat's default dark theme (Monokai Extended) and leaves
+the background to the terminal, so it matches Rex and `bat` output.
+
+- **Tree-sitter highlights C, Lua, Vim script, help and Markdown** (the
+  parsers nvim 0.12 ships); `.vimrc` turns it on. It is what colors function
+  names green and parameters orange. Other languages (Go, C++, Java,
+  Python) use the regex syntax files and the standard groups in `bat.vim`.
+- **`CSyntaxAfter()` (`~/.vim/plugin/cSyntaxAfter.vim`) is skipped where
+  tree-sitter runs**, so its yellow braces no longer appear in C; they still
+  do in C++, Java and PHP.
+- `~/.vim/pack/plugins/start/bat.vim` (the 2021 jamespwilliams/bat.vim
+  clone) is shadowed by `~/.vim/colors/bat.vim` and no longer used.
+- To compare with bat after changing colors, open the same file with
+  `bat --style=plain FILE` and in nvim side by side.
 
 ## Shell startup is kept fast on purpose
 
