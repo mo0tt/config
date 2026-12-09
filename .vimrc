@@ -2,6 +2,12 @@
 set encoding=utf-8 fileencodings=
 
 call plug#begin('~/.vim/plugged')
+if has('nvim')
+    " Parsers and highlight queries for languages nvim does not ship (C++,
+    " Java, Go...). Needs `brew install tree-sitter-cli`. After updating the
+    " plugin, run :TSUpdate. Add a language with :TSInstall <name>.
+    Plug 'nvim-treesitter/nvim-treesitter', { 'branch': 'main', 'do': ':TSUpdate' }
+endif
 call plug#end()
 
 syntax on
