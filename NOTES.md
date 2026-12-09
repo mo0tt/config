@@ -38,6 +38,13 @@ takes ~0.07s. The tricks below are why; each has a catch.
   until you run `omz update`.
 - **PATH is deduplicated** by `typeset -U path PATH` in `.zshenv`.
 
+## Updating the plugins
+
+- oh-my-zsh: `omz update` (it reminds you every 13 days).
+- zsh-autosuggestions is a separate git checkout that `omz update` does not
+  touch: `git -C ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions pull`.
+  Last updated 2026-12-09 (v0.7.1+, from v0.7.0 of 2021).
+
 ## Measuring startup
 
     time zsh -l -i -c exit                     # whole login shell
