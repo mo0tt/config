@@ -3,7 +3,8 @@
 
 # Path to your oh-my-zsh installation.
 export ZSH="/Users/arturo/.oh-my-zsh"
-source ~/.bash_profile
+# ~/.bash_profile is not sourced here: everything it sets (cargo, Coursier,
+# ~/.local/bin) already comes from .zshenv, .zprofile or this file.
 
 
 # Disabled: this points CPATH at the macOS SDK headers, which clang then injects
@@ -13,7 +14,9 @@ export PATH=/usr/local/bin:$PATH
 export PATH="$PATH:/Users/arturo/Library/Application Support/Coursier/bin"
 export PATH="$HOME/.pyenv/bin:$PATH"
 export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
-eval "$(pyenv init -)"
+# --no-rehash: rebuilding shims costs ~0.1s per shell. `pip install` and
+# `pyenv install` rehash on their own; run `pyenv rehash` by hand otherwise.
+eval "$(pyenv init - --no-rehash zsh)"
 eval "$(pyenv virtualenv-init -)"
 
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
@@ -52,8 +55,11 @@ ZSH_THEME="miloshadzic"
 # HYPHEN_INSENSITIVE="true"
 
 # Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
+# Disabled: this install (2022) misspells curl's --connect-timeout, so the
+# check never sees an update yet runs 4 git calls + curl on every startup
+# (~70ms). Update by hand with `omz update`.
+zstyle ':omz:update' mode disabled  # disable automatic updates
+# zstyle ':omz:update' mode auto     # update automatically without asking
 # zstyle ':omz:update' mode reminder  # just remind me to update when it's time
 
 # Uncomment the following line to change how often to auto-update (in days).
@@ -193,8 +199,6 @@ conda() {
 }
 # <<< conda initialize <<<
 
-export PGDATA="$HOME/postgres_data"
-export PGHOST="/tmp"
 export CPPFLAGS="-I/opt/homebrew/opt/openjdk@17/include"
 export JAVA_PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 

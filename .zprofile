@@ -3,14 +3,12 @@ source ~/.profile
 emulate zsh
 
 export PATH=/opt/homebrew/bin:$PATH
-eval "$(pyenv init --path)"
+# pyenv shims for login shells that never read .zshrc (zsh -l -c ...).
+# .zshrc runs the full `pyenv init`; `pyenv init --path` here repeated it,
+# including a ~0.1s `pyenv rehash`.
+export PATH="$HOME/.pyenv/shims:$PATH"
 
-# >>> coursier install directory >>>
-export PATH="$PATH:/Users/arturo/Library/Application Support/Coursier/bin"
-# <<< coursier install directory <<<
-
-
-
+# Coursier's PATH entry comes from ~/.profile above.
 
 export JAVA_HOME="/opt/homebrew/opt/openjdk@17"
 export PATH="$JAVA_HOME/bin:$PATH"
