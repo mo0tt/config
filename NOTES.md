@@ -14,8 +14,8 @@ an edit here is live in the next shell.
 
 ## Shell startup is kept fast on purpose
 
-A new Rex tab shows its prompt in ~0.3s (it was ~2.2s). The tricks below
-are why; each has a catch.
+A new Rex tab shows its prompt in ~0.22s (it was ~2.2s); the shell itself
+takes ~0.07s. The tricks below are why; each has a catch.
 
 - **nvm loads on first use.** `node`/`npm` come from a PATH entry built from
   `~/.nvm/alias/default`; the real `nvm` loads the first time you type
@@ -27,6 +27,9 @@ are why; each has a catch.
 - **pyenv does not rehash at startup.** If a newly installed Python command
   says "not found", run `pyenv rehash`. (`pip install` and `pyenv install`
   rehash on their own.)
+- **`pyenv init` output is cached** in `~/.cache/zsh/pyenv-init.zsh`. It
+  regenerates by itself when pyenv is upgraded. If pyenv ever acts oddly
+  in a new shell, delete that file.
 - **pyenv-virtualenv's init is off.** To use `pyenv activate` again,
   uncomment its line in `.zshrc` (it costs ~0.1s per tab and ~56ms per
   prompt).
