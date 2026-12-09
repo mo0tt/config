@@ -20,8 +20,17 @@ export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+# Sourcing nvm.sh costs ~0.7s per shell. Put the default Node on PATH directly
+# and load the real nvm only the first time `nvm` is called.
+if [ -s "$NVM_DIR/alias/default" ] && [ -d "$NVM_DIR/versions/node/$(<"$NVM_DIR/alias/default")/bin" ]; then
+    export PATH="$NVM_DIR/versions/node/$(<"$NVM_DIR/alias/default")/bin:$PATH"
+fi
+nvm() {
+    unfunction nvm
+    [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
+    [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+    nvm "$@"
+}
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -162,23 +171,28 @@ alias vim='nvim'
 export PGDATA="$HOME/postgres_data"
 export PGHOST="/tmp"
 
+# The conda hook starts Python (~0.25s per shell), so it runs the first time
+# `conda` is called. Edited by hand: re-running `conda init` puts back the
+# eager version between these markers.
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/Users/arturo/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/Users/arturo/miniforge3/etc/profile.d/conda.sh" ]; then
-        . "/Users/arturo/miniforge3/etc/profile.d/conda.sh"
+conda() {
+    unfunction conda
+    __conda_setup="$('/Users/arturo/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+    if [ $? -eq 0 ]; then
+        eval "$__conda_setup"
     else
-        export PATH="/Users/arturo/miniforge3/bin:$PATH"
+        if [ -f "/Users/arturo/miniforge3/etc/profile.d/conda.sh" ]; then
+            . "/Users/arturo/miniforge3/etc/profile.d/conda.sh"
+        else
+            export PATH="/Users/arturo/miniforge3/bin:$PATH"
+        fi
     fi
-fi
-unset __conda_setup
+    unset __conda_setup
+    conda "$@"
+}
 # <<< conda initialize <<<
 
-eval "$(pyenv init -)"
-eval "$(pyenv virtualenv-init -)"
 export PGDATA="$HOME/postgres_data"
 export PGHOST="/tmp"
 export CPPFLAGS="-I/opt/homebrew/opt/openjdk@17/include"
