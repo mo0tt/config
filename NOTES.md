@@ -19,13 +19,27 @@ is live in the next shell or nvim.
 `bat.vim` reproduces bat's default dark theme (Monokai Extended) and leaves
 the background to the terminal, so it matches Rex and `bat` output.
 
-- **Tree-sitter highlights C, Lua, Vim script, help and Markdown** (the
-  parsers nvim 0.12 ships); `.vimrc` turns it on. It is what colors function
-  names green and parameters orange. Other languages (Go, C++, Java,
-  Python) use the regex syntax files and the standard groups in `bat.vim`.
+- **Tree-sitter highlights C, C++, Java, Go, Lua, Vim script, help and
+  Markdown**; `.vimrc` turns it on for any filetype with a parser. It is
+  what colors function names green and parameters orange. Languages without
+  a parser (Python, PHP, shell...) use the regex syntax files and the
+  standard groups in `bat.vim`.
+- **Parsers beyond nvim's own come from nvim-treesitter** (`main` branch,
+  via vim-plug in `.vimrc`; parsers and queries in
+  `~/.local/share/nvim/site`). It compiles them with `tree-sitter-cli`
+  (`brew install tree-sitter-cli`) and a C compiler.
+  - Add a language: `:TSInstall python` (names: `:TSInstall <Tab>`).
+  - After `:PlugUpdate` updates nvim-treesitter, run `:TSUpdate`.
+  - Its C parser and queries now take priority over nvim's bundled ones;
+    C highlighting was checked to be unchanged.
+  - `~/.vim/plugged` also holds coc.nvim, vim-fugitive, vim-sensible,
+    vim-clang-format, vim-eunuch and vim-speeddating. They are not declared
+    in `.vimrc`, so they never load, and `:PlugClean` would delete them.
 - **`CSyntaxAfter()` (`~/.vim/plugin/cSyntaxAfter.vim`) is skipped where
-  tree-sitter runs**, so its yellow braces no longer appear in C; they still
-  do in C++, Java and PHP.
+  tree-sitter runs**, so its yellow braces no longer appear in C, C++ or
+  Java; PHP still gets them.
+- **vim-go stops every `.go` file at "Press ENTER"** with "could not find
+  'go'": Go is not installed on this Mac. Unrelated to the colors.
 - The 2021 jamespwilliams/bat.vim clone this replaced was removed from
   `~/.vim/pack/plugins/start/` on 2026-12-09 (moved to the Trash). Its one
   local tweak, the #252525 background, is in this repo's history at dc88ad4.
