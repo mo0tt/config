@@ -26,8 +26,9 @@ the background to the terminal, so it matches Rex and `bat` output.
 - **`CSyntaxAfter()` (`~/.vim/plugin/cSyntaxAfter.vim`) is skipped where
   tree-sitter runs**, so its yellow braces no longer appear in C; they still
   do in C++, Java and PHP.
-- `~/.vim/pack/plugins/start/bat.vim` (the 2021 jamespwilliams/bat.vim
-  clone) is shadowed by `~/.vim/colors/bat.vim` and no longer used.
+- The 2021 jamespwilliams/bat.vim clone this replaced was removed from
+  `~/.vim/pack/plugins/start/` on 2026-12-09 (moved to the Trash). Its one
+  local tweak, the #252525 background, is in this repo's history at dc88ad4.
 - To compare with bat after changing colors, open the same file with
   `bat --style=plain FILE` and in nvim side by side.
 
