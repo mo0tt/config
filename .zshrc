@@ -57,12 +57,12 @@ ZSH_THEME="miloshadzic"
 # HYPHEN_INSENSITIVE="true"
 
 # Uncomment one of the following lines to change the auto-update behavior
-# Disabled: this install (2022) misspells curl's --connect-timeout, so the
-# check never sees an update yet runs 4 git calls + curl on every startup
-# (~70ms). Update by hand with `omz update`.
-zstyle ':omz:update' mode disabled  # disable automatic updates
+# Reminder: checks GitHub at most every 13 days and costs nothing at startup
+# otherwise. Once an update exists, every new tab re-checks (~0.1-0.2s) and
+# prints the reminder until `omz update` is run, which resets the clock.
+# zstyle ':omz:update' mode disabled  # disable automatic updates
 # zstyle ':omz:update' mode auto     # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
+zstyle ':omz:update' mode reminder  # just remind me to update when it's time
 
 # Uncomment the following line to change how often to auto-update (in days).
 # zstyle ':omz:update' frequency 13
