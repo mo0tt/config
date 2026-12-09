@@ -1,5 +1,6 @@
 Here are the different files for configuration used for coding.
 Use them if wanted
 
-zsh: ~/.zshrc, ~/.zprofile and ~/.zshenv are symlinks to the files in this
-repo. NOTES.md lists what to remember about that and about the shell setup.
+~/.zshrc, ~/.zprofile, ~/.zshenv, ~/.vimrc and ~/.vim/colors/bat.vim are
+symlinks to the files in this repo. NOTES.md lists what to remember about
+that, the shell setup and the nvim colors.
