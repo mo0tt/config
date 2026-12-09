@@ -1,2 +1,11 @@
 Here are the different files for configuration used for coding.
 Use them if wanted
+
+zsh: ~/.zshrc, ~/.zprofile and ~/.zshenv are symlinks to the files in this
+repo, so edits here are live in the next shell. Checking out another branch
+changes the live config too. Some installers (conda init, nvm, pnpm) append
+to ~/.zshrc; they write through the link, so their changes show up in
+`git status`. One that replaces the file instead breaks the link; restore it
+with:
+
+  for f in .zshrc .zprofile .zshenv; do ln -sf "$PWD/$f" ~/$f; done
